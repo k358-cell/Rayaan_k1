@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>الريان ستور | Al Rayyan Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;500;800&display=swap">
+  <style>
+    :root{--gold:#d4af55;--ink:#090806;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Tajawal,Arial,sans-serif;background:var(--ink);color:var(--white)}
+    header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#090806f2;border-bottom:1px solid #d4af5555}
+    header b{font-family:"Reem Kufi",sans-serif;color:var(--gold);margin-inline-end:auto}
+    a,button{font:inherit}
+    .btn,button{cursor:pointer;border:1px solid var(--gold);border-radius:8px;background:none;color:var(--gold);padding:8px 12px;font-weight:800;text-decoration:none}
+    .gold{background:linear-gradient(120deg,#f1d98e,#b98e32);color:#111;border:0}
+    .hero{text-align:center;padding:32px 16px 42px;background:radial-gradient(ellipse at top,#2b2110,var(--ink) 70%)}
+    .hero h1{font-family:"Reem Kufi",sans-serif;color:var(--gold);margin:8px 0}
+    main,footer{max-width:1050px;margin:auto;padding:18px 14px}
+    #q,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #d4af5588;background:#17140f;color:#fff}
+    .cats{display:flex;gap:8px;overflow:auto;padding:12px 0}
+    .cats button{white-space:nowrap}
+    .cats .active{background:var(--gold);color:#111}
+    #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+    article{background:#fff;color:#111;border-radius:14px;overflow:hidden;border-bottom:4px solid var(--gold)}
+    article img{width:100%;aspect-ratio:3/4;object-fit:cover}
+    .card-body{padding:10px;display:flex;flex-direction:column;gap:7px}
+    .price{font-size:1.35rem;font-weight:800}
+    footer{border-top:1px solid #d4af5566;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <b>الريان ستور</b>
+    <a class="btn" href="#shop">المتجر</a>
+  </header>
+  <section class="hero">
+    <h1>موبايلك وإكسسواراته في مكان واحد</h1>
+    <p>موبايلات وشواحن وكابلات وجرابات. اختار، وأضف للسلة، وأرسل طلبك على واتساب.</p>
+    <a class="btn gold" href="#shop">تصفح المنتجات</a>
+  </section>
+  <main id="shop">
+    <input id="q" type="search" placeholder="ابحث عن منتج..." aria-label="بحث">
+    <div class="cats" id="cats"></div>
+    <div id="grid"></div>
+  </main>
+  <footer>
+    <h2>تواصل معنا</h2>
+    <p>الريان ستور – موبايلات وإكسسوارات</p>
+    <p>واتساب: 01233307517</p>
+  </footer>
+  <script>
+    const wa='201233307517';
+    const products=[
+      {id:1,name:'كابل Joyroom S-A9 تايب سي إلى لايتنينج',price:200,cat:'cables',img:''},
+      {id:2,name:'شاحن Anker Zolo بقدرة 20W',price:550,cat:'chargers',img:''},
+      {id:3,name:'كابل Anker USB-C إلى Lightning',price:550,cat:'cables',img:''},
+      {id:4,name:'شاحن Anker Nano بقدرة 45W',price:900,cat:'chargers',img:''},
+      {id:5,name:'جراب بتصميم فيراري',price:350,cat:'cases',img:''},
+      {id:6,name:'Apple iPhone 13 مستعمل',price:15000,cat:'phones',img:''}
+    ];
+    const cats={all:'الكل',phones:'الموبايلات',chargers:'الشواحن',cables:'الكابلات',cases:'جرابات الموبايل'};
+    let category='all';
+    const grid=document.querySelector('#grid');
+    function render(){
+      const query=document.querySelector('#q').value.trim();
+      grid.innerHTML=products.filter(p=>(category==='all'||p.cat===category)&&p.name.includes(query)).map(p=>`
+        <article>
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <div class="price">${p.price.toLocaleString('ar-EG')} ج.م</div>
+            <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('مرحباً الريان ستور، عايز أطلب: '+p.name)}">اطلب على واتساب</a>
+          </div>
+        </article>`).join('')||'<p>لا توجد نتائج.</p>';
+      document.querySelector('#cats').innerHTML=Object.entries(cats).map(([key,label])=>`<button class="${key===category?'active':''}" data-cat="${key}">${label}</button>`).join('');
+    }
+    document.addEventListener('click',e=>{
+      const button=e.target.closest('[data-cat]');
+      if(!button)return;
+      category=button.dataset.cat;
+      render();
+    });
+    document.querySelector('#q').addEventListener('input',render);
+    render();
+  </script>
+</body>
+</html>
